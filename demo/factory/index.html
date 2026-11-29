@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Layout Planner</title>
+<style>
+html,body{margin:0;height:100%;background:#1d1e21;overflow:hidden;font:15px/1.4 system-ui,sans-serif;color:#f3efe7}
+#unity-canvas{width:100%;height:100%;display:block;background:#0f2a4a}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#1d1e21;transition:opacity .4s}
+#load b{font-weight:600;letter-spacing:.02em}
+#bar{width:220px;height:3px;background:#3a3b3f;border-radius:2px;overflow:hidden;margin:0 auto}
+#bar i{display:block;height:100%;width:0;background:#c8102e;transition:width .2s}
+#load small{color:#b5b1a9}
+</style></head><body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load"><b>Factory Layout Planner</b><div id="bar"><i></i></div><small id="pct">Loading</small></div>
+<script src="Build/factory.loader.js"></script>
+<script>
+const bar=document.querySelector('#bar i'), pct=document.getElementById('pct'), load=document.getElementById('load');
+createUnityInstance(document.getElementById('unity-canvas'), {
+  dataUrl:'Build/factory.data.unityweb', frameworkUrl:'Build/factory.framework.js.unityweb', codeUrl:'Build/factory.wasm.unityweb',
+  streamingAssetsUrl:'StreamingAssets', companyName:'Kais Alhasan', productName:'Factory Layout', productVersion:'1.0'
+}, p=>{ bar.style.width=Math.round(p*100)+'%'; pct.textContent='Loading '+Math.round(p*100)+'%'; })
+.then(()=>{ load.style.opacity=0; setTimeout(()=>load.remove(),450); document.getElementById('unity-canvas').focus(); })
+.catch(m=>{ pct.textContent='Could not start: '+m; });
+</script></body></html>

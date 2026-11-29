@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kaisalhasan.com/sitemap.xml
