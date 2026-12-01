@@ -20,7 +20,7 @@
 <link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* Local stand-ins with the web fonts' widths and heights (measured against the site's own text),
    so the text wraps the same before and after the web fonts arrive. */
@@ -500,6 +500,13 @@ footer{margin-top:96px}
 .pagetop .page{margin-bottom:0}
 .pagetop + .sec{padding-top:36px}
 .pagetop.long + .sec{padding-top:80px}
+/* the start page in short, as plain HTML: seen only where the script does not run (the script replaces it) */
+.js #static{display:none}
+#static .top{padding-top:clamp(28px,5vw,56px)}
+#static picture{display:block;height:100%}
+#static .more .what{display:block;max-width:44em}
+#static .note{margin-top:22px;max-width:44em;color:var(--ink2);font-size:.94rem}
+html:not(.js) #topnav .tools{display:none}   /* the language and theme buttons need the script */
 /* projects list: larger thumbnails for the selected work */
 a.prow h3{font-size:1.3rem;margin:0}
 a.prow:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
@@ -588,31 +595,78 @@ a.prow:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-
   </div>
 </nav>
 
-<main id="app" tabindex="-1"></main>
+<main id="app" tabindex="-1">
+<!--static:start-->
+<!-- The start page in short, as plain HTML, for readers and programs that do not run the script below. The script replaces it with the full page. -->
+<div id="static">
+<div class="wrap top">
+<div class="id"><img src="img/profile-2026.jpg" alt="Kais Alhasan" width="256" height="256" loading="lazy"><div><h1>Kais Alhasan</h1><p>Mechanical engineering student at Linköping University</p></div></div>
+<p class="pitch">I want to work on optimization and development at the cutting edge, from reusable rockets to the fastest cars. Right now I work on tools that automate design work.</p>
+<dl class="hf"><div><dt>Looking for</dt><dd>A 30-credit master's thesis from January 2027 in optimization, design automation or product development, ideally on hardware where weight and performance matter most.</dd></div><div><dt>Studies</dt><dd>M.Sc. Mechanical Engineering, graduating in June 2027. A business degree in parallel.</dd></div><div><dt>Industry</dt><dd>Three summers at Scania and one at Väderstad, where I did design work in Creo.</dd></div><div><dt>CAD and code</dt><dd>CATIA V5, Creo Parametric, SolidWorks. C#, Python, MATLAB, VB.NET, C++.</dd></div></dl>
+<p class="note">The live figures and the project pages need JavaScript, which did not run in this browser.</p>
+</div>
+<section class="sec"><div class="wrap">
+<div class="sec-head"><h2>Selected work</h2></div>
+<div class="cards">
+<div class="card"><div class="media"><picture><source media="(prefers-color-scheme: dark)" srcset="media/loop-catia-dark.jpg"><img src="media/loop-catia-light.jpg" alt="" loading="lazy"></picture></div><h3>From layout file to CATIA V5 product</h3><p>A planner checks every placement in a factory layout and routes the conveyor. A builder then creates the same production line in CATIA V5 through the automation API, as 45 PowerCopy instances.</p><p class="res">Built in 22.6 s from the command line, with no failed instance. Measured in CATIA afterward, every part sat on its tile.</p></div>
+<div class="card"><div class="media"><picture><source media="(prefers-color-scheme: dark)" srcset="media/loop-cable-dark.jpg"><img src="media/loop-cable-light.jpg" alt="" loading="lazy"></picture></div><h3>Cable routing with reinforcement learning</h3><p>An agent trained in Unity routes a cable around obstacles without bending it tighter than its minimum bend radius.</p><p class="res">Tested on a simplified engine-bay model that it never saw in training.</p></div>
+<div class="card"><div class="media"><img src="media/bracket-steps.jpg" alt="" loading="lazy"></div><h3>Topology optimization of a jet-engine bracket</h3><p>A group project: a step-by-step method for designing parts for metal 3D printing, tested on the bracket from General Electric's design challenge.</p><p class="res">The redesigned model has 64% less volume than the original bracket. With one teammate I ran the topology optimization in nTop.</p></div>
+<div class="card"><div class="media"><img src="media/slot.jpg" alt="" loading="lazy"></div><h3>A script that found an earlier driving test</h3><p>Trafikverket, the Swedish Transport Administration, sends no notice when a test slot is canceled. A small Python script checked the booking pages every ten minutes and emailed me when an earlier slot appeared.</p><p class="res">I took my motorcycle test 19 days earlier than planned. The script only notified me, and I made the booking myself.</p></div>
+</div>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="sec-head"><h2>More projects</h2></div>
+<ul class="rows more">
+<li><b>Rattvis</b><span class="what">A used-car advisor: values a car against comparable listings and ranks cars by what the buyer cares about. Preview on example data.</span></li>
+<li><b>Reverse</b><span class="what">A job platform where companies apply to candidates, with salary and hours in the first message. Not launched.</span></li>
+</ul>
+</div></section>
+<section class="sec ask"><div class="wrap">
+<div class="sec-head"><h2>What I want to work on</h2></div>
+<p class="sec-lead">Three kinds of problems I could start on in January 2027.</p>
+<ul class="rows dir">
+<li><p><b>Optimize a part or a structure.</b> <span class="what">Set up the parametric model, the simulation and the optimization loop, and show what it gains in weight or stiffness over the starting design.</span></p><p class="from">Builds on the jet-engine bracket project and my courses in optimization.</p></li>
+<li><p><b>Route cables, hoses or pipes through a packed space.</b> <span class="what">With several routes, an early one can block those that come after. Let the tool choose the order and the paths, and compare the result with a fixed order.</span></p><p class="from">Builds on the cable routing project.</p></li>
+<li><p><b>Automate a design step that is redone by hand at every change.</b> <span class="what">Capture it as templates and rules in CAD, and measure the time saved against doing it by hand.</span></p><p class="from">Builds on the factory layout project.</p></li>
+</ul>
+<p class="dir-end">They are examples. If your team has a harder problem, I would rather work on that.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="sec-head"><h2>Experience</h2></div>
+<ul class="rows xp">
+<li><span class="when">2025</span><span><b>Väderstad</b><small>Junior Engineer, seed drills</small></span><span class="what">Redesigned dozens of components in Creo to improve function and manufacturability.</span></li>
+<li><span class="when">2024</span><span><b>Scania</b><small>Summer intern, procurement processes</small></span><span class="what">Revised several process documents for supplier work. The department adopted them.</span></li>
+<li><span class="when">2022, 2023</span><span><b>Scania</b><small>Production intern, engine assembly</small></span><span class="what">Built the tool register for 6-cylinder and V8 engine assembly.</span></li>
+</ul>
+<div class="after"><p>Outside my studies I coach children's wrestling in Ryd, Linköping.</p></div>
+</div></section>
+</div>
+<!--static:end-->
+</main>
 
 <footer><div class="wrap foot">
   <div class="contact">
-    <h2 data-ui="contact_h"></h2>
-    <p data-ui="contact_p"></p>
+    <h2 data-ui="contact_h">Contact</h2>
+    <p data-ui="contact_p">If you have a thesis topic or a problem you want solved, write to me.</p>
     <div class="rows-c">
       <a class="btn primary js-email" href="mailto:kais.alhasan01@gmail.com">kais.alhasan01@gmail.com</a>
       <div class="btns">
-        <a class="btn" id="cvfoot" href="cv-kais-alhasan.pdf" target="_blank" rel="noopener" data-ui="cv_btn"></a>
+        <a class="btn" id="cvfoot" href="cv-kais-alhasan.pdf" target="_blank" rel="noopener" data-ui="cv_btn">CV (PDF)</a>
         <a class="btn" href="https://www.linkedin.com/in/kais-alhasan/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/kaisalhasan01" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </div>
   <div class="tb" role="group" aria-label="Title block" data-aria="tb_aria">
-    <div class="title"><span data-ui="tb_title"></span><b>Kais Alhasan</b><em data-ui="tb_sub" style="font-style:normal"></em></div>
+    <div class="title"><span data-ui="tb_title">Title</span><b>Kais Alhasan</b><em data-ui="tb_sub" style="font-style:normal">Portfolio, mechanical engineering</em></div>
     <div class="proj" title="First-angle projection (ISO E)" data-title="proj_title">
       <svg width="58" height="28" viewBox="0 0 58 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
         <path d="M2 10 L22 6 L22 22 L2 18 Z"/><line x1="0" y1="14" x2="24" y2="14" stroke-dasharray="3 2" stroke-width=".8"/>
         <circle cx="44" cy="14" r="4"/><circle cx="44" cy="14" r="8"/><line x1="30" y1="14" x2="57" y2="14" stroke-dasharray="3 2" stroke-width=".8"/>
       </svg>
     </div>
-    <div style="grid-column:span 2"><span data-ui="tb_drawn"></span>K. Alhasan</div>
-    <div style="grid-column:span 2"><span data-ui="tb_date"></span>2026-11-29</div>
+    <div style="grid-column:span 2"><span data-ui="tb_drawn">Drawn by</span>K. Alhasan</div>
+    <div style="grid-column:span 2"><span data-ui="tb_date">Updated</span>2026-12-01</div>
   </div>
 </div></footer>
 
@@ -1450,6 +1504,8 @@ document.getElementById("theme").onclick=()=>{const r=document.documentElement;r
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",themeMedia);
 render(); shown=location.hash||"#/";
 </script>
+<!-- If the script above did not run to the end, show the plain start page instead of an empty one. -->
+<script>if(document.getElementById("static")){var r=document.documentElement;r.classList.remove("js");r.removeAttribute("data-theme")}</script>
 <!-- Cloudflare Web Analytics, loaded on the published site only -->
 <script>if(/(^|\.)kaisalhasan\.com$/.test(location.hostname)){ const b=document.createElement("script"); b.type="module"; b.src="https://static.cloudflareinsights.com/beacon.min.js"; b.dataset.cfBeacon='{"token": "4029d86b00104c4f8886196f6438b4cc"}'; document.body.append(b); }</script>
 </body>
